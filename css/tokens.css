@@ -1,0 +1,74 @@
+/* DesignKaro · look: ledger (Ledger) · 2026-12-05
+   Trustworthy and exact: cool paper, navy ink, a bottle-green signal, a sturdy serif for headings and tables that look like real documents.
+   Change the site's colours and fonts here, and only here. */
+
+:root {
+  --scheme: light;
+  --bg: oklch(98% 0.004 250);
+  --bg-2: oklch(95.5% 0.006 250);
+  --bg-3: oklch(92% 0.008 250);
+  --text: oklch(21% 0.025 255);
+  --text-2: oklch(36% 0.022 255);
+  --text-3: oklch(46% 0.018 255);
+  --line: oklch(89% 0.008 250);
+  --line-2: oklch(60% 0.015 250);
+  --accent: oklch(42% 0.08 160);
+  --on-accent: oklch(98% 0.004 160);
+  --band: oklch(26% 0.035 255);
+  --on-band: oklch(96% 0.005 250);
+  --focus: var(--accent);
+
+  --font-display: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --font-body: 'Public Sans', system-ui, 'Segoe UI', Arial, sans-serif;
+  --font-ui: 'Public Sans', system-ui, 'Segoe UI', Arial, sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --weight-display: 600;
+  --weight-body: 400;
+  --weight-strong: 600;
+
+  --step--1: 0.875rem;
+  --step-0: 1.0625rem;
+  --step-1: clamp(1.275rem, 1.2573rem + 0.079vw, 1.3281rem);
+  --step-2: clamp(1.53rem, 1.4866rem + 0.193vw, 1.6602rem);
+  --step-3: clamp(1.836rem, 1.7563rem + 0.354vw, 2.0752rem);
+  --step-4: clamp(2.2032rem, 2.0729rem + 0.579vw, 2.594rem);
+  --step-5: clamp(2.4437rem, 2.1775rem + 1.183vw, 3.2425rem);
+  --step-6: clamp(2.7625rem, 2.3323rem + 1.912vw, 4.0531rem);
+  --leading-body: 1.6;
+  --leading-display: 1.15;
+  --leading-tight: 1.2;
+  --tracking-display: -0.01em;
+  --measure: 30.5em;  /* about 66 characters of this look's text face */
+
+  --space-3xs: 0.125rem;
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-s: 0.75rem;
+  --space-m: 1rem;
+  --space-l: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 4rem;
+  --space-4xl: 6rem;
+  --space-5xl: 8rem;
+  --section: clamp(4rem, 2.3333rem + 7.407vw, 9rem);
+  --gutter: clamp(1rem, 0.3333rem + 2.963vw, 3rem);
+  --container: 75rem;
+
+  --radius-1: 0.125rem;
+  --radius-2: 0.25rem;
+  --radius-3: 0.375rem;
+  --shadow: 0 1px 2px oklch(20% 0.02 255 / 0.08);
+  --rule: 1px;
+
+  --dur-1: 120ms;  /* press, tick, colour */
+  --dur-2: 220ms;  /* hover, menu, tooltip */
+  --dur-3: 420ms;  /* drawer, modal, accordion */
+  --dur-4: 700ms;  /* an entrance reveal, stagger included */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in: cubic-bezier(0.64, 0, 0.78, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-heavy: cubic-bezier(0.16, 1, 0.3, 1);  /* big moves: hero, page change */
+
+  --z-raised: 10; --z-sticky: 100; --z-overlay: 200; --z-modal: 300; --z-toast: 400;
+}

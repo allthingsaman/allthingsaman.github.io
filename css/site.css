@@ -1,0 +1,193 @@
+/* All Things · the site's own styles, on top of tokens.css and base.css. Colours, fonts and sizes come from the
+   tokens; change them there. Fonts are served from this site (no third-party requests). */
+
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('../fonts/source-serif-4-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Public Sans';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url('../fonts/public-sans-latin.woff2') format('woff2');
+}
+
+/* --- Masthead: the name over a rule, the links beneath, the email at the right end --- */
+.masthead { border-bottom: var(--rule) solid var(--line); }
+.masthead__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: end;
+  gap: var(--space-s) var(--space-l);
+  padding-block: var(--space-xl) var(--space-m);
+}
+.masthead__name {
+  grid-column: 1 / -1;
+  justify-self: center;
+  font-family: var(--font-display);
+  font-weight: var(--weight-display);
+  font-size: var(--step-6);
+  line-height: 1;
+  letter-spacing: var(--tracking-display);
+  max-width: none;
+  padding-bottom: var(--space-m);
+  border-bottom: var(--rule) solid var(--text);
+  width: 100%;
+  text-align: center;
+}
+.masthead__name a { text-decoration: none; }
+.masthead__name a:hover { color: inherit; }
+.masthead nav { grid-column: 2; }
+.masthead nav ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 var(--space-l); }
+.masthead nav a,
+.masthead__action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-family: var(--font-ui);
+  font-size: var(--step--1);
+  color: var(--text-2);
+  text-decoration: none;
+}
+.masthead nav a:hover,
+.masthead__action:hover { color: var(--accent); }
+.masthead nav a[aria-current="page"] { color: var(--text); text-decoration: underline; }
+.masthead__action { grid-column: 3; justify-self: end; color: var(--text); }
+
+@media (max-width: 44rem) {
+  .masthead__inner { grid-template-columns: minmax(0, 1fr); justify-items: center; padding-block: var(--space-l) var(--space-xs); }
+  .masthead nav, .masthead__action { grid-column: 1; justify-self: center; }
+  .masthead__action { overflow-wrap: anywhere; }
+}
+
+/* --- The first screen --- */
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  align-items: end;
+  gap: var(--space-m) var(--space-2xl);
+  padding-block: var(--space-2xl) var(--space-2xl);
+}
+.intro h1 { font-size: var(--step-5); max-width: 21ch; }
+.intro__fact { color: var(--text-2); padding-bottom: 0.4em; }
+@media (max-width: 52rem) {
+  .intro { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* --- The channels: a ruled index --- */
+.index-section { padding-bottom: var(--space-3xl); }
+.index-section h2,
+.record h2,
+.close h2 { font-size: var(--step-2); margin-bottom: var(--space-m); }
+.index { border-top: var(--rule) solid var(--text); }
+.index__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1.4fr);
+  align-items: baseline;
+  gap: var(--space-2xs) var(--space-l);
+  padding-block: var(--space-l);
+  border-bottom: var(--rule) solid var(--line);
+}
+.index__title { font-size: var(--step-3); }
+.index__line { color: var(--text-2); }
+.index__links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 var(--space-l); max-width: none; }
+.index__links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-family: var(--font-ui);
+  font-weight: var(--weight-strong);
+  color: var(--accent);
+  text-decoration-color: color-mix(in oklch, var(--accent), transparent 60%);
+}
+.index__links a:hover { color: var(--text); }
+@media (max-width: 44rem) {
+  .index__row { grid-template-columns: minmax(0, 1fr); }
+  .index__links { justify-content: flex-start; }
+}
+
+/* --- The business record: a register entry --- */
+.record { padding-block: var(--space-xl) var(--space-3xl); }
+.record__table { max-width: 48rem; border-top: var(--rule) solid var(--text); }
+.record__table th {
+  width: 12rem;
+  font-family: var(--font-ui);
+  font-size: var(--step--1);
+  font-weight: var(--weight-body);
+  color: var(--text-3);
+  padding-top: calc(var(--space-s) + 0.15em);
+}
+.record__table td { font-family: var(--font-display); font-size: var(--step-1); }
+.record__table td a { display: inline-flex; align-items: center; min-height: 2.75rem; margin-block: -0.6rem; }
+.record__note { margin-top: var(--space-m); font-size: var(--step--1); color: var(--text-3); }
+@media (max-width: 36rem) {
+  .record__table, .record__table tbody, .record__table tr, .record__table th, .record__table td { display: block; width: 100%; }
+  .record__table th { border-bottom: 0; padding-bottom: 0; }
+}
+
+/* --- The close: the email set large --- */
+.close {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "title email" "line city";
+  align-items: end;
+  gap: var(--space-xs) var(--space-3xl);
+  padding-block: var(--space-3xl) var(--space-4xl);
+  border-top: var(--rule) solid var(--line);
+}
+.close h2 { grid-area: title; margin-bottom: 0; }
+.close__line { grid-area: line; }
+.close__email { grid-area: email; justify-self: end; }
+.close__city { grid-area: city; justify-self: end; }
+@media (max-width: 60rem) {
+  .close { grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "line" "email" "city"; }
+  .close__email, .close__city { justify-self: start; }
+}
+.close__email {
+  margin-block: 0;
+  font-family: var(--font-display);
+  font-size: min(var(--step-4), 6.2vw);   /* the address stays on one line on a phone */
+  line-height: var(--leading-tight);
+  max-width: none;
+  white-space: nowrap;
+}
+.close__email a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--accent); text-decoration-thickness: 2px; }
+.close__email a:hover { color: var(--text); }
+.close p:not(.close__email) { color: var(--text-2); }
+
+/* --- Colophon --- */
+.colophon {
+  border-top: var(--rule) solid var(--line);
+  padding-block: var(--space-xl);
+  font-family: var(--font-ui);
+  font-size: var(--step--1);
+  color: var(--text-3);
+}
+.colophon ul { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-l); }
+.colophon li { display: flex; align-items: center; min-height: 2.75rem; }
+.colophon a { color: var(--text-2); display: inline-flex; align-items: center; min-height: 2.75rem; }
+
+/* --- A document: the privacy policy and the small pages --- */
+.doc { padding-block: var(--space-2xl) var(--space-4xl); }
+.doc__head { padding-bottom: var(--space-xl); margin-bottom: var(--space-xl); border-bottom: var(--rule) solid var(--text); }
+.doc__head h1 { font-size: var(--step-5); }
+.doc__date { margin-top: var(--space-s); font-family: var(--font-ui); font-size: var(--step--1); color: var(--text-3); }
+.doc__body { max-width: 44rem; counter-reset: part; }
+.doc__body > section { padding-block: var(--space-l); border-bottom: var(--rule) solid var(--line); scroll-margin-top: var(--space-l); }
+.doc__body h2 { font-size: var(--step-2); counter-increment: part; display: flex; gap: var(--space-s); }
+.doc__body h2::before { content: counter(part) "."; color: var(--accent); min-width: 1.5ch; }
+.doc__body p, .doc__body ul { margin-top: var(--space-s); }
+.doc__body ul { padding-left: 1.25em; max-width: var(--measure); }
+.doc__body li + li { margin-top: var(--space-2xs); }
+.doc__lead { font-size: var(--step-1); color: var(--text-2); max-width: 34em; }
+
+/* The sign-in return page and the 404 page */
+.note { padding-block: var(--space-3xl) var(--space-4xl); }
+.note h1 { font-size: var(--step-4); }
+.note p { margin-top: var(--space-m); }
+.note ol { margin-top: var(--space-m); padding-left: 1.25em; max-width: var(--measure); }
+.note li + li { margin-top: var(--space-xs); }
